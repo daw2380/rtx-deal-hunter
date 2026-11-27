@@ -1,0 +1,9 @@
+{
+  "name": "RTX Deal Hunter",
+  "short_name": "RTX Hunter",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#090d16",
+  "theme_color": "#090d16",
+  "description": "Prywatny tracker ofert kart NVIDIA RTX"
+}

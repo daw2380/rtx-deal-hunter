@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090d16">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="RTX Hunter">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>RTX Deal Hunter</title>
+<style>
+:root{color-scheme:dark;--bg:#090d16;--panel:#111a29;--panel2:#172338;--line:#26354b;--muted:#91a2ba;--text:#f2f6fc;--green:#9cff57;--cyan:#54d9ff;--red:#ff6b78}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% -10%,#19334b 0,transparent 42%),var(--bg);color:var(--text);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.wrap{max-width:900px;margin:auto;padding:20px 16px 48px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:10px 0 22px}.brand{display:flex;align-items:center;gap:12px}.logo{width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,#a4ff59,#24b9a2);display:grid;place-items:center;color:#07110a;font-size:23px;font-weight:900;box-shadow:0 0 28px #8cff5733}.eyebrow{font-size:11px;letter-spacing:2px;color:var(--green);font-weight:800}.brand h1{font-size:21px;line-height:1.1;margin:2px 0}.sub{color:var(--muted);font-size:12px}.status{border:1px solid #33543a;color:#b9ff9a;background:#13251b;padding:7px 10px;border-radius:99px;font-size:11px;white-space:nowrap}
+.hero{background:linear-gradient(120deg,#16283a,#111a29 65%);border:1px solid #2b4056;border-radius:22px;padding:20px;margin-bottom:16px;position:relative;overflow:hidden}.hero:after{content:"RTX";position:absolute;right:10px;bottom:-38px;font-size:110px;font-weight:1000;color:#ffffff08;pointer-events:none}.hero h2{margin:0 0 6px;font-size:23px}.hero p{margin:0;color:#aabbd0;max-width:580px;font-size:13px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}.stat{background:#0b1420aa;border:1px solid #2a3c50;border-radius:14px;padding:11px}.stat b{display:block;font-size:20px;color:var(--green)}.stat span{font-size:11px;color:var(--muted)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;margin:13px 0}.sectionhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}.sectionhead h3{margin:0;font-size:16px}.tag{font-size:10px;color:var(--cyan);border:1px solid #23536a;border-radius:99px;padding:4px 8px}
+label{display:block;color:var(--muted);font-size:11px;margin:0 0 6px}select,input{width:100%;background:#0b1320;color:var(--text);border:1px solid #30415a;border-radius:11px;padding:12px;font:inherit;outline:none}input:focus,select:focus{border-color:var(--green)}.filters{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:10px}.btnrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}button,.linkbtn{border:0;border-radius:11px;padding:11px 14px;font-weight:800;font-size:12px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:7px}.primary{background:var(--green);color:#09110a}.secondary{background:#203149;color:#e6f0ff;border:1px solid #344a66}.danger{background:#351c28;color:#ff9eaa;border:1px solid #633342}.tiny{padding:7px 9px;font-size:11px}
+.offer{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;padding:13px 0;border-top:1px solid #253349}.offer:first-child{border-top:0}.offer h4{margin:0 0 4px;font-size:14px}.meta{color:var(--muted);font-size:11px}.price{font-size:19px;font-weight:900;color:var(--green);white-space:nowrap;text-align:right}.empty{padding:22px;text-align:center;color:var(--muted);font-size:13px}.note{font-size:11px;color:var(--muted);line-height:1.5}.pill{display:inline-block;border-radius:6px;padding:3px 6px;background:#1c2b40;color:#b8cce5;font-size:10px;margin-top:6px}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.full{grid-column:1/-1}.footer{text-align:center;color:#71829a;font-size:10px;padding:20px 0}.hidden{display:none!important}
+@media(max-width:600px){.wrap{padding:14px 12px 35px}.status{font-size:10px}.hero{padding:17px}.hero h2{font-size:20px}.stats{gap:7px}.stat{padding:9px}.stat b{font-size:17px}.filters{grid-template-columns:1fr 1fr}.filters>div:first-child{grid-column:1/-1}.formgrid{grid-template-columns:1fr 1fr}.offer{gap:8px}.price{font-size:17px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+ <div class="brand"><div class="logo">⚡</div><div><div class="eyebrow">PRICE INTELLIGENCE</div><h1>RTX DEAL HUNTER</h1><div class="sub">Polowanie na najlepsze ceny GPU</div></div></div>
+ <div class="status">● WERSJA TESTOWA</div>
+</header>
+<section class="hero">
+ <h2>Znajdź swoją następną RTX.</h2>
+ <p>Porównuj znalezione oferty, zapisuj ceny i sprawdzaj polskie sklepy. Twoja prywatna lista okazji jest przechowywana na tym urządzeniu.</p>
+ <div class="stats">
+  <div class="stat"><b id="count">0</b><span>ZAPISANE OFERTY</span></div>
+  <div class="stat"><b id="best">—</b><span>NAJNIŻSZA CENA</span></div>
+  <div class="stat"><b id="models">12</b><span>MODELI RTX</span></div>
+ </div>
+</section>
+<section class="card">
+ <div class="sectionhead"><h3>🔎 Szukaj ofert w sieci</h3><span class="tag">POLSKI RYNEK</span></div>
+ <div class="filters">
+  <div><label>MODEL KARTY</label><select id="searchModel"></select></div>
+  <div><label>STAN</label><select id="searchState"><option value="">Dowolny</option><option>Nowa</option><option>Używana</option><option>Outlet</option></select></div>
+  <div><label>ŹRÓDŁO</label><select id="source"><option value="all">Wszystkie</option><option value="ceneo">Ceneo</option><option value="allegro">Allegro</option><option value="olx">OLX</option><option value="pepper">Pepper</option><option value="google">Google</option></select></div>
+ </div>
+ <div class="btnrow"><button class="primary" id="searchBtn">Otwórz wyszukiwanie ↗</button><button class="secondary" id="multiBtn">Przeszukaj kilka źródeł ↗</button></div>
+ <p class="note">Wyszukiwanie otwiera aktualne wyniki wybranego serwisu. Ta wersja nie pobiera automatycznie cen ze sklepów.</p>
+</section>
+<section class="card">
+ <div class="sectionhead"><h3>＋ Dodaj znalezioną ofertę</h3><span class="tag">ZAPIS LOKALNY</span></div>
+ <form id="offerForm">
+  <div class="formgrid">
+   <div><label>MODEL</label><select id="model" required></select></div>
+   <div><label>STAN</label><select id="state"><option>Nowa</option><option>Używana</option><option>Outlet</option></select></div>
+   <div><label>CENA (ZŁ)</label><input id="price" type="number" min="1" step="1" placeholder="np. 2499" required></div>
+   <div><label>SKLEP / SPRZEDAWCA</label><input id="seller" placeholder="np. Allegro, x-kom" required></div>
+   <div class="full"><label>LINK DO OFERTY</label><input id="url" type="url" placeholder="https://..." required></div>
+  </div>
+  <div class="btnrow"><button class="primary" type="submit">Zapisz ofertę +</button></div>
+ </form>
+</section>
+<section class="card">
+ <div class="sectionhead"><h3>🏆 Twoje zapisane oferty</h3><button class="secondary tiny" id="exportBtn">Eksportuj CSV ↓</button></div>
+ <div class="filters">
+  <div><label>FILTR MODELU</label><select id="filterModel"><option value="">Wszystkie modele</option></select></div>
+  <div><label>STAN</label><select id="filterState"><option value="">Dowolny</option><option>Nowa</option><option>Używana</option><option>Outlet</option></select></div>
+  <div><label>SORTOWANIE</label><select id="sort"><option value="price">Najtańsze</option><option value="newest">Najnowsze</option></select></div>
+ </div>
+ <div id="offers" class="empty">Nie masz jeszcze zapisanych ofert. Wyszukaj kartę i dodaj pierwszą okazję.</div>
+ <div class="btnrow"><button class="danger tiny" id="clearBtn">Usuń wszystkie zapisane</button></div>
+</section>
+<p class="note">Prywatność: zapisane oferty pozostają w pamięci przeglądarki na tym iPhonie. Nie ma konta ani wysyłania Twojej listy na zewnętrzny serwer. Linki do sklepów otwierają zewnętrzne strony.</p>
+<div class="footer">RTX DEAL HUNTER • PRIVATE BUILD 0.1 • Nieoficjalny projekt</div>
+</div>
+<script>
+const MODELS=["RTX 4070","RTX 4070 SUPER","RTX 4070 Ti SUPER","RTX 4080","RTX 4080 SUPER","RTX 4090","RTX 5060","RTX 5060 Ti","RTX 5070","RTX 5070 Ti","RTX 5080","RTX 5090"];
+const $=id=>document.getElementById(id);
+function fillSelect(id, first=false){$(id).innerHTML=(first?'<option value="">Wszystkie modele</option>':'')+MODELS.map(m=>`<option>${m}</option>`).join('')}
+["searchModel","model"].forEach(id=>fillSelect(id));fillSelect("filterModel",true);
+const load=()=>{try{return JSON.parse(localStorage.getItem("rtxOffers")||"[]")}catch{return []}};
+const save=a=>localStorage.setItem("rtxOffers",JSON.stringify(a));
+const money=n=>new Intl.NumberFormat("pl-PL",{style:"currency",currency:"PLN",maximumFractionDigits:0}).format(n);
+function render(){
+ let all=load(), f=all.filter(o=>(!$("filterModel").value||o.model===$("filterModel").value)&&(!$("filterState").value||o.state===$("filterState").value));
+ f.sort((a,b)=>$("sort").value==="price"?a.price-b.price:b.created-a.created);
+ $("count").textContent=all.length;
+ $("best").textContent=all.length?money(Math.min(...all.map(x=>x.price))):"—";
+ $("offers").className=f.length?"":"empty";
+ $("offers").innerHTML=f.length?f.map(o=>`<div class="offer"><div><h4>${esc(o.model)}</h4><div class="meta">${esc(o.seller)} · ${esc(o.state)} · ${new Date(o.created).toLocaleDateString("pl-PL")}</div><span class="pill">${esc(o.state)}</span><div class="btnrow"><a class="linkbtn secondary tiny" href="${escAttr(o.url)}" target="_blank" rel="noopener">Otwórz ofertę ↗</a><button class="danger tiny" data-del="${o.id}">Usuń</button></div></div><div class="price">${money(o.price)}</div></div>`).join(""):"Nie znaleziono ofert dla wybranych filtrów.";
+ document.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{save(load().filter(x=>x.id!==b.dataset.del));render()});
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function escAttr(s){return esc(s)}
+function query(){return $("searchModel").value+($("searchState").value?" "+$("searchState").value.toLowerCase():"")+" karta graficzna"}
+function urls(){
+ let q=encodeURIComponent(query()),s=$("source").value;
+ const all={ceneo:`https://www.ceneo.pl/;szukaj-${q}`,allegro:`https://allegro.pl/listing?string=${q}`,olx:`https://www.olx.pl/oferty/q-${q}/`,pepper:`https://www.pepper.pl/search?q=${q}`,google:`https://www.google.com/search?q=${q}+Polska`};
+ return s==="all"?[all.ceneo,all.allegro,all.olx,all.pepper,all.google]:[all[s]];
+}
+$("searchBtn").onclick=()=>window.open(urls()[0],"_blank","noopener");
+$("multiBtn").onclick=()=>urls().forEach((u,i)=>setTimeout(()=>window.open(u,"_blank","noopener"),i*250));
+$("offerForm").onsubmit=e=>{e.preventDefault();let p=Number($("price").value),u=$("url").value.trim();if(!Number.isFinite(p)||p<=0||!/^https?:\/\//i.test(u)){alert("Podaj poprawną cenę i link zaczynający się od https:// lub http://");return}
+ let a=load();a.push({id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),model:$("model").value,state:$("state").value,price:p,seller:$("seller").value.trim(),url:u,created:Date.now()});save(a);e.target.reset();render();});
+["filterModel","filterState","sort"].forEach(id=>$(id).onchange=render);
+$("clearBtn").onclick=()=>{if(confirm("Usunąć wszystkie zapisane oferty z tego urządzenia?")){save([]);render()}};
+$("exportBtn").onclick=()=>{let rows=[["Model","Stan","Cena PLN","Sprzedawca","Link","Data"],...load().map(o=>[o.model,o.state,o.price,o.seller,o.url,new Date(o.created).toLocaleString("pl-PL")])];let csv=rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(";")).join("\n");let a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8"}));a.download="rtx-oferty.csv";a.click();URL.revokeObjectURL(a.href)};
+if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+render();
+</script>
+</body></html>
